@@ -35,5 +35,5 @@ sudo ldconfig
 ### The simplest way to compile a Raylib program is by using the following command:
 
 ```bash
-gcc game.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+g++ game.cpp -std=c++17 -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -o game
 ```
