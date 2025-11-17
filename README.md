@@ -31,3 +31,9 @@ make
 sudo make install
 sudo ldconfig
 ```
+
+### The simplest way to compile a Raylib program is by using the following command:
+
+```bash
+gcc game.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+```
