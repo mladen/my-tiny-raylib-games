@@ -8,8 +8,8 @@ Color darkGreen = {43, 51, 24, 255};
 
 int main()
 {
-    const int screenWidth = 800;
-    const int screenHeight = 450;
+    const int screenWidth = 1024;
+    const int screenHeight = 768;
 
     InitWindow(screenWidth, screenHeight, "Defend Game");
 
