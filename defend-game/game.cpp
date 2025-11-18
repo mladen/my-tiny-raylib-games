@@ -11,19 +11,20 @@ int main()
     const int screenWidth = 1024;
     const int screenHeight = 768;
 
-    InitWindow(screenWidth, screenHeight, "Defend Game");
+    InitWindow(screenWidth, screenHeight, "Go and Explore");
 
     SetTargetFPS(60);
 
+    // Game loop
     while (!WindowShouldClose())
     {
-        BeginDrawing();
+        BeginDrawing(); // Creates our drawing canvas so we can draw to the screen
 
         ClearBackground(darkGreen);
 
-        DrawText("Defend Game - C++ with Raylib", 190, 200, 20, green);
+        DrawText("Go and Explore - C++ with Raylib", 190, 200, 20, green);
 
-        EndDrawing();
+        EndDrawing(); // Ends our drawing canvas
     }
 
     CloseWindow();
