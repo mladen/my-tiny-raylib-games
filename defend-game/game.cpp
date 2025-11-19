@@ -1,6 +1,7 @@
 #include <iostream>
 // #include <raylib.h>
 #include "raylib.h"
+#include <cmath> // added for cosf/sinf
 
 using namespace std;
 
@@ -14,6 +15,7 @@ int main()
 
     InitWindow(screenWidth, screenHeight, "Go and Explore");
 
+    // --- Planet setup ---
     Texture2D planet1 = LoadTexture("../resources/planets/planet01.png");
     // Use whole image as source
     int imgWidth = planet1.width;
@@ -27,6 +29,18 @@ int main()
     // Origin at center of destination for proper rotation
     Vector2 origin = {destRec.width / 2.0f, destRec.height / 2.0f};
     float rotation = 0.0f;
+
+    // --- Ship setup: this ship starts with orbiting the planet 1 ---
+    Texture2D ship = LoadTexture("../resources/png/playerShip1_red.png");
+    int shipW = ship.width;
+    int shipH = ship.height;
+    Rectangle shipSrc = {0.0f, 0.0f, (float)shipW, (float)shipH};                          // Use whole image
+    float shipScale = 0.3f;                                                                // On-screen size fraction
+    Rectangle shipDest = {0.0f, 0.0f, (float)shipW * shipScale, (float)shipH * shipScale}; // Position will be set in game loop
+    Vector2 shipOrigin = {shipDest.width / 2.0f, shipDest.height / 2.0f};
+    float orbitAngle = 0.0f;                 // Degrees
+    float orbitSpeed = 1.5f;                 // Degrees per frame (rotation speed)
+    float orbitRadius = destRec.width * .7f; // Distance from the center of the planet
 
     Texture2D background = LoadTexture("../resources/backgrounds/darkPurple.png");
 
@@ -42,6 +56,7 @@ int main()
     while (!WindowShouldClose())
     {
         rotation += 0.5f;
+        orbitAngle += orbitSpeed;
 
         BeginDrawing(); // Creates our drawing canvas so we can draw to the screen
 
@@ -52,6 +67,21 @@ int main()
 
         // ClearBackground(RAYWHITE);
         // ClearBackground(darkGreen);
+        // Draw the ship
+        float planetCenterX = destRec.x + origin.x;
+        float planetCenterY = destRec.y + origin.y;
+
+        float rad = orbitAngle * DEG2RAD;
+        // float shipPosX = planetCenterX + cosf(rad) * orbitRadius;
+        // float shipPosY = planetCenterY + sinf(rad) * orbitRadius;
+        float shipPosX = destRec.x + cosf(rad) * orbitRadius;
+        float shipPosY = destRec.y + sinf(rad) * orbitRadius;
+
+        shipDest.x = shipPosX - shipOrigin.x;
+        shipDest.y = shipPosY - shipOrigin.y;
+
+        DrawTexturePro(ship, shipSrc, shipDest, shipOrigin, orbitAngle, WHITE);
+
         DrawText("Go and Explore - C++ with Raylib", 350, 10, 20, PURPLE);
 
         EndDrawing(); // Ends our drawing canvas
