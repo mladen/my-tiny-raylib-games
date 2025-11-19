@@ -42,6 +42,7 @@ int main()
     float orbitSpeed = 1.5f;                 // Degrees per frame (rotation speed)
     float orbitRadius = destRec.width * .7f; // Distance from the center of the planet
 
+    // --- Background setup ---
     Texture2D background = LoadTexture("../resources/backgrounds/darkPurple.png");
 
     Rectangle bgRec = {0.0f, 0.0f, (float)background.width, (float)background.height};
@@ -58,15 +59,16 @@ int main()
         rotation += 0.5f;
         orbitAngle += orbitSpeed;
 
-        BeginDrawing(); // Creates our drawing canvas so we can draw to the screen
+        BeginDrawing();
+        ClearBackground(BLACK);
 
+        DrawTexturePro(background, bgRec, bgDestRec, bgOrigin, 0.0f, WHITE);
         DrawTexturePro(planet1, sourceRec, destRec, origin, rotation, WHITE);
 
-        // DrawLine((int)destRec.x, 0, (int)destRec.x, screenHeight, GRAY);
-        // DrawLine(0, (int)destRec.y, screenWidth, (int)destRec.y, GRAY);
+        // Draw crosshair lines
+        DrawLine((int)destRec.x, 0, (int)destRec.x, screenHeight, GRAY);
+        DrawLine(0, (int)destRec.y, screenWidth, (int)destRec.y, GRAY);
 
-        // ClearBackground(RAYWHITE);
-        // ClearBackground(darkGreen);
         // Draw the ship
         float planetCenterX = destRec.x + origin.x;
         float planetCenterY = destRec.y + origin.y;
@@ -83,8 +85,7 @@ int main()
         DrawTexturePro(ship, shipSrc, shipDest, shipOrigin, orbitAngle, WHITE);
 
         DrawText("Go and Explore - C++ with Raylib", 350, 10, 20, PURPLE);
-
-        EndDrawing(); // Ends our drawing canvas
+        EndDrawing();
     }
 
     CloseWindow();
