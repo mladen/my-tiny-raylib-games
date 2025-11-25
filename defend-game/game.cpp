@@ -10,8 +10,12 @@ Color darkGreen = {43, 51, 24, 255};
 
 int main()
 {
-    const int screenWidth = 1024;
-    const int screenHeight = 768;
+    int fontSize = 20;
+
+    // const int screenWidth = 1024;
+    // const int screenHeight = 768;
+    const int screenWidth = 1600;
+    const int screenHeight = 900;
 
     InitWindow(screenWidth, screenHeight, "Go and Explore");
 
@@ -30,7 +34,7 @@ int main()
     Vector2 origin1 = {dest1Rec.width / 2.0f, dest1Rec.height / 2.0f};
     float rotation = 0.0f;
 
-    // --- Planet setup ---
+    // --- Planet 2 (bottom right) setup ---
     Texture2D planet2 = LoadTexture("../resources/planets/planet02.png");
     // Use whole image as source
     int planet2ImageWidth = planet2.width;
@@ -39,7 +43,7 @@ int main()
     // Scale the image down (change scale as needed)
     float scale2 = 0.1f;
     // place at bottom-left (x = screenHeight + imageHeight*scale, y = screenHeight - imageHeight*scale)
-    Rectangle dest2Rec = {0.0f + (float)planet2ImageHeight * scale2 + 200, screenHeight - (float)planet2ImageHeight * scale2, (float)planet2ImageWidth * scale2, (float)planet2ImageHeight * scale2};
+    Rectangle dest2Rec = {0.0f + (float)planet2ImageHeight * scale2 + 700, screenHeight - (float)planet2ImageHeight * scale2, (float)planet2ImageWidth * scale2, (float)planet2ImageHeight * scale2};
     // Rectangle dest2Rec = {screenWidth / 2.0f - (planet2ImageWidth * scale) / 2.0f, screenHeight / 2.0f - (planet2ImageHeight * scale) / 2.0f, (float)planet2ImageWidth * scale, (float)planet2ImageHeight * scale};
     // Origin at center of destination for proper rotation
     Vector2 origin2 = {dest1Rec.width / 2.0f, dest2Rec.height / 2.0f};
@@ -100,7 +104,7 @@ int main()
 
         DrawTexturePro(ship, shipSrc, shipDest, shipOrigin, orbitAngle, WHITE);
 
-        DrawText("Go and Explore - C++ with Raylib", 350, 10, 20, PURPLE);
+        DrawText("Go and Explore - C++ with Raylib", screenWidth / 2 - MeasureText("Go and Explore - C++ with Raylib", fontSize) / 2, 10, fontSize, PURPLE);
         EndDrawing();
     }
 
