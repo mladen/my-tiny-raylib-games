@@ -32,7 +32,7 @@ int main()
     // Rectangle dest1Rec = {screenWidth / 2.0f - (planet1ImageWidth * scale1) / 2.0f, screenHeight / 2.0f - (planet1ImageHeight * scale1) / 2.0f, (float)planet1ImageWidth * scale1, (float)planet1ImageHeight * scale1};
     // Origin at center of destination for proper rotation
     Vector2 origin1 = {dest1Rec.width / 2.0f, dest1Rec.height / 2.0f};
-    float rotation = 0.0f;
+    float planet1Rotation = 0.0f;
 
     // --- Planet 2 (bottom right) setup ---
     Texture2D planet2 = LoadTexture("../resources/planets/planet02.png");
@@ -47,7 +47,22 @@ int main()
     // Rectangle dest2Rec = {screenWidth / 2.0f - (planet2ImageWidth * scale) / 2.0f, screenHeight / 2.0f - (planet2ImageHeight * scale) / 2.0f, (float)planet2ImageWidth * scale, (float)planet2ImageHeight * scale};
     // Origin at center of destination for proper rotation
     Vector2 origin2 = {dest1Rec.width / 2.0f, dest2Rec.height / 2.0f};
-    // float rotation = 0.0f;
+    float planet2Rotation = 0.0f;
+
+    // --- Planet 3 (top right) setup ---
+    Texture2D planet3 = LoadTexture("../resources/planets/planet03.png");
+    // Use whole image as source
+    int planet3ImageWidth = planet3.width;
+    int planet3ImageHeight = planet3.height;
+    Rectangle source3Rec = {0.0f, 0.0f, (float)planet3ImageWidth, (float)planet3ImageHeight};
+    // Scale the image down (change scale as needed)
+    float scale3 = 0.3f;
+    // place at bottom-left (x = screenHeight + imageHeight*scale, y = screenHeight - imageHeight*scale)
+    Rectangle dest3Rec = {0.0f + (float)planet3ImageHeight * scale3 + 900, screenHeight - (float)planet3ImageHeight * scale3 - 250, (float)planet3ImageWidth * scale3, (float)planet3ImageHeight * scale3};
+    // Rectangle dest3Rec = {screenWidth / 2.0f - (planet3ImageWidth * scale) / 2.0f, screenHeight / 2.0f - (planet3ImageHeight * scale) / 2.0f, (float)planet3ImageWidth * scale, (float)planet3ImageHeight * scale};
+    // Origin at center of destination for proper rotation
+    Vector2 origin3 = {dest3Rec.width / 2.0f, dest3Rec.height / 2.0f};
+    float planet3Rotation = 0.0f;
 
     // --- Ship setup: this ship starts with orbiting the planet 1 ---
     Texture2D ship = LoadTexture("../resources/png/playerShip1_red.png");
@@ -75,15 +90,18 @@ int main()
     // Game loop
     while (!WindowShouldClose())
     {
-        rotation += 0.5f;
+        planet1Rotation += 0.2f;
+        planet2Rotation += 0.8f;
+        planet3Rotation -= 0.5f;
         orbitAngle += orbitSpeed;
 
         BeginDrawing();
         ClearBackground(BLACK);
 
         DrawTexturePro(background, bgRec, bgDestRec, bgOrigin, 0.0f, WHITE);
-        DrawTexturePro(planet1, source1Rec, dest1Rec, origin1, rotation, WHITE);
-        DrawTexturePro(planet2, source2Rec, dest2Rec, origin2, rotation, WHITE);
+        DrawTexturePro(planet1, source1Rec, dest1Rec, origin1, planet1Rotation, WHITE);
+        DrawTexturePro(planet2, source2Rec, dest2Rec, origin2, planet2Rotation, WHITE);
+        DrawTexturePro(planet3, source3Rec, dest3Rec, origin3, planet3Rotation, WHITE);
 
         // Draw crosshair lines
         DrawLine((int)dest1Rec.x, 0, (int)dest1Rec.x, screenHeight, GRAY);
