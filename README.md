@@ -1,3 +1,12 @@
+# My Tiny Raylib Games
+
+This repository contains some small games made with Raylib in C++.
+
+## Some screenshots
+### Game 1: "Go and Explore"
+![Current status of the game "Go and Explore"](game-go-and-explore/screenshots/go-and-explore-3.png "Current 'Go and Explore' game screenshot")
+
+
 ## Raylib installation
 
 ### We'll need GCC (or alternative C99 compiler), make and git (to download raylib repo).
